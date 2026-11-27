@@ -10,6 +10,7 @@
 <meta name="apple-mobile-web-app-title" content="Equip. Campo">
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <style>
   :root{
     --bg: #1E2B24;
@@ -64,6 +65,10 @@
   .sync-banner.on{color:var(--ok);border-color:var(--ok);}
   .sync-banner.off{color:var(--land);border-color:var(--land-dim);}
   .sync-dot{width:7px;height:7px;border-radius:50%;background:currentColor;display:inline-block;}
+  .sync-detalhe{margin-top:8px;max-width:640px;font-size:0.8rem;line-height:1.45;background:var(--panel);border:1px solid var(--land-dim);border-radius:8px;padding:10px 12px;color:var(--text);}
+  .sync-detalhe > div + div{margin-top:8px;}
+  .sync-tecnico{font-family:var(--mono);font-size:0.72rem;color:var(--text-dim);word-break:break-word;}
+  .sync-nota{font-size:0.74rem;color:var(--text-dim);}
   .alerta-atrasados{
     margin-top:8px;
     display:inline-flex;
@@ -117,7 +122,7 @@
   .field{display:flex;flex-direction:column;gap:5px;}
   .field.full{grid-column:1/-1;}
   label{font-size:0.78rem;color:var(--text-dim);}
-  input[type=text], input[type=date], input[type=number], textarea, select{
+  input[type=text], input[type=email], input[type=password], input[type=date], input[type=number], textarea, select{
     background:var(--panel);
     border:1px solid var(--line);
     color:var(--text);
@@ -410,6 +415,25 @@
   @media (max-width:700px){
     .viz-grid{grid-template-columns:1fr;}
   }
+
+  /* ---------- Login & configurações ---------- */
+  .login-overlay{position:fixed;top:0;left:0;right:0;bottom:0;z-index:100;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:16px;overflow-y:auto;}
+  .login-box{width:100%;max-width:380px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px 20px;display:flex;flex-direction:column;gap:12px;}
+  .login-box .brand-logo{align-self:center;width:72px;height:72px;}
+  .login-box h2{margin:0;text-align:center;font-size:1.15rem;}
+  .login-box .manut-intro{margin:0;text-align:center;}
+  .login-links{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;}
+  button.link{background:none;border:none;color:var(--sea);cursor:pointer;font-size:0.82rem;text-decoration:underline;padding:4px 2px;font-family:var(--sans);}
+  .modal-overlay.cfg-overlay{z-index:120;}
+  .cfg-erro{color:var(--warn);font-size:0.82rem;min-height:1.1em;line-height:1.4;}
+  .cfg-ok{color:var(--ok);font-size:0.82rem;line-height:1.4;}
+  .cfg-bloco{margin-bottom:18px;}
+  .cfg-bloco h3{margin:0 0 6px;font-size:0.92rem;}
+  .cfg-bloco textarea{width:100%;font-family:var(--mono);font-size:0.76rem;min-height:150px;}
+  .cfg-btn{margin-left:auto;width:38px;height:38px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--text-dim);font-size:1.2rem;cursor:pointer;flex-shrink:0;line-height:1;}
+  .cfg-btn:hover{color:var(--text);border-color:var(--sea);}
+  .sessao{display:inline-flex;align-items:center;gap:8px;margin-top:8px;font-size:0.76rem;font-family:var(--mono);color:var(--text-dim);}
+  .sessao button{padding:4px 10px;font-size:0.74rem;}
   button:disabled{opacity:0.45;cursor:not-allowed;}
   .alerta-manut{background:var(--land);color:#2A1F0C;margin-left:6px;}
   .status-pill.neutro{background:var(--panel-2);color:var(--text-dim);border:1px solid var(--line);}
@@ -450,8 +474,11 @@
       <h1>Registo de Equipamento de Campo</h1>
       <div class="sub">saídas &amp; devoluções de material — mar / terra</div>
     </div>
+    <button class="cfg-btn" type="button" onclick="abrirConfig()" title="Configurações" aria-label="Configurações">&#9881;&#xFE0E;</button>
   </div>
-  <div id="syncBanner" class="sync-banner off"><span class="sync-dot"></span><span id="syncBannerTexto">a verificar sincronização…</span></div>
+  <div id="syncBanner" class="sync-banner off" onclick="alternarSyncDetalhe()"><span class="sync-dot"></span><span id="syncBannerTexto">a verificar sincronização…</span></div>
+  <div id="sessao" class="sessao" style="display:none;"><span id="sessaoEmail"></span><button class="secondary" type="button" onclick="terminarSessao()">Sair</button></div>
+  <div id="syncDetalhe" class="sync-detalhe" style="display:none;"></div>
   <div id="alertaAtrasados" class="alerta-atrasados" style="display:none;" onclick="irParaAtrasados()">⚠️ <span id="alertaTexto"></span></div>
   <div id="alertaManutencao" class="alerta-atrasados alerta-manut" style="display:none;" onclick="irParaManutencao()">🔧 <span id="alertaManutTexto"></span></div>
   <nav class="tabs">
@@ -663,6 +690,57 @@
 
 <footer class="hint">Se a sincronização Firebase estiver configurada, os registos ficam partilhados em tempo real entre todos os dispositivos. Sem configuração, os dados ficam só neste dispositivo (armazenamento local). Usa "Exportar CSV" regularmente para teres uma cópia de segurança.</footer>
 
+<div id="loginOverlay" class="login-overlay" style="display:none;">
+  <form class="login-box" onsubmit="return entrarFirebase(event)">
+    <img id="loginLogo" class="brand-logo" alt="Logo">
+    <h2>Iniciar sessão</h2>
+    <p class="manut-intro">Usa o email e a palavra-passe da tua conta.</p>
+    <div class="field">
+      <label for="loginEmail">Email</label>
+      <input type="email" id="loginEmail" autocomplete="username" inputmode="email" autocapitalize="none">
+    </div>
+    <div class="field">
+      <label for="loginSenha">Palavra-passe</label>
+      <input type="password" id="loginSenha" autocomplete="current-password">
+    </div>
+    <div id="loginErro" class="cfg-erro" role="alert"></div>
+    <button class="primary" type="submit" id="loginBtn" style="margin-top:0;">Entrar</button>
+    <div class="login-links">
+      <button type="button" class="link" onclick="recuperarSenha()">Esqueci-me da palavra-passe</button>
+      <button type="button" class="link" onclick="abrirConfig()">Configurações</button>
+    </div>
+  </form>
+</div>
+
+<div id="modalConfig" class="modal-overlay cfg-overlay" style="display:none;" onclick="if(event.target===this)fecharConfig()">
+  <div class="modal-box" style="max-width:640px;">
+    <h2>Configurações</h2>
+    <div class="cfg-bloco">
+      <h3>Sincronização (Firebase)</h3>
+      <p id="cfgEstado" class="manut-intro"></p>
+      <label for="cfgTexto">Configuração do Firebase</label>
+      <textarea id="cfgTexto" spellcheck="false" autocapitalize="none" autocomplete="off" placeholder="Cola aqui o bloco do Firebase, por exemplo:&#10;{&#10;  apiKey: &quot;...&quot;,&#10;  authDomain: &quot;...&quot;,&#10;  projectId: &quot;...&quot;,&#10;  storageBucket: &quot;...&quot;,&#10;  messagingSenderId: &quot;...&quot;,&#10;  appId: &quot;...&quot;&#10;}"></textarea>
+      <div id="cfgErro" class="cfg-erro" role="alert"></div>
+      <div class="actions-row">
+        <button class="primary" type="button" style="margin-top:0;" onclick="guardarConfigFirebase()">Guardar e ligar</button>
+      </div>
+      <div class="actions-row">
+        <button class="secondary" type="button" onclick="reporConfigPadrao()">Usar a configuração da app</button>
+        <button class="secondary" type="button" onclick="desativarSincronizacao()">Só neste dispositivo</button>
+      </div>
+      <p class="pq-nota">Onde encontrar: Firebase Console → Definições do projeto (engrenagem) → As tuas apps → Configuração do SDK. A configuração fica guardada só neste dispositivo; cola-a uma vez em cada tablet ou telemóvel.</p>
+    </div>
+    <div class="cfg-bloco" id="cfgSessao" style="display:none;">
+      <h3>Sessão</h3>
+      <p class="manut-intro" id="cfgSessaoEmail"></p>
+      <button class="secondary" type="button" onclick="terminarSessao()">Terminar sessão</button>
+    </div>
+    <div class="actions-row">
+      <button class="secondary" type="button" onclick="fecharConfig()">Fechar</button>
+    </div>
+  </div>
+</div>
+
 <div id="modalManut" class="modal-overlay" style="display:none;">
   <div class="modal-box">
     <h2>Registar manutenção</h2>
@@ -721,7 +799,7 @@
 // CONFIGURAÇÃO FIREBASE — cola aqui a tua configuração quando a tiveres.
 // Enquanto estiver vazio, a app funciona só em modo local (localStorage).
 // =====================================================================
-const firebaseConfig = {
+const CONFIG_PADRAO = {
   apiKey: "AIzaSyCkScMiuaBwoT9BGF43jOUaL6nNDogYLZk",
   authDomain: "equip-campo.firebaseapp.com",
   projectId: "equip-campo",
@@ -733,6 +811,20 @@ const firebaseConfig = {
 const COLECAO = "registosEquipamentoCampo";
 const CONTADOR_DOC = "registoEquipamentoCampo";
 
+const CONFIG_KEY = "registoEquipamentoCampo.firebaseConfig";
+const CONFIG_CHAVES = ["apiKey", "authDomain", "projectId", "storageBucket", "messagingSenderId", "appId", "measurementId"];
+function lerConfigGuardada(){
+  try{
+    const raw = localStorage.getItem(CONFIG_KEY);
+    if(raw === null) return null;
+    const c = JSON.parse(raw);
+    return (c && typeof c === "object") ? c : null;
+  }catch(e){ return null; }
+}
+const _cfgGuardada = lerConfigGuardada();
+const firebaseConfig = _cfgGuardada !== null ? _cfgGuardada : CONFIG_PADRAO;
+const origemConfig = _cfgGuardada === null ? "padrao"
+  : ((_cfgGuardada.apiKey && _cfgGuardada.projectId) ? "guardada" : "desativada");
 const firebaseAtivo = !!(firebaseConfig.apiKey && firebaseConfig.projectId);
 let db = null;
 
@@ -809,9 +901,209 @@ let registos = [];
 let editandoId = null;
 
 // ---------- Arranque Firebase ----------
+let unsubReg = null, unsubManut = null;
+let erroSyncReg = null, erroSyncManut = null;
+
+function explicarErroFirebase(err){
+  const code = (err && err.code) ? String(err.code).replace(/^firestore\//, "") : "";
+  const msg = (err && err.message) ? String(err.message) : String(err);
+  console.error("Firebase:", code, msg);
+  let causa;
+  if(code === "permission-denied"){
+    causa = "As regras do Firestore não permitem ler/escrever esta coleção a este utilizador. No Firebase Console, em Firestore Database → Regras, permite utilizadores com sessão iniciada (request.auth != null) e carrega em Publicar.";
+  } else if(code === "unavailable" || /offline|network|failed to get document because the client is offline/i.test(msg)){
+    causa = "Sem ligação ao servidor do Firebase. Confirma a internet; se abriste a app dentro de uma pré-visualização, abre-a antes no navegador ou a partir do endereço publicado.";
+  } else if(code === "failed-precondition" || code === "not-found" || /does not exist|database/i.test(msg)){
+    causa = "A base de dados Firestore ainda não foi criada neste projeto (Firebase Console → Firestore Database → Criar base de dados).";
+  } else if(code === "invalid-argument" || code === "unauthenticated" || /api key|api-key/i.test(msg)){
+    causa = "A configuração do Firebase (firebaseConfig) parece incorreta ou a chave não tem acesso ao Firestore.";
+  } else if(/firebase is not defined|not defined/i.test(msg)){
+    causa = "As bibliotecas do Firebase não carregaram (sem internet, ou bloqueadas pela rede/pré-visualização).";
+  } else {
+    causa = "Erro não identificado. O detalhe técnico abaixo ajuda a perceber a causa.";
+  }
+  return { curto: code || "erro", causa: causa, tecnico: (code ? code + ": " : "") + msg };
+}
+
+function atualizarBannerSync(){
+  const banner = document.getElementById("syncBanner");
+  const texto = document.getElementById("syncBannerTexto");
+  const det = document.getElementById("syncDetalhe");
+  const erros = [];
+  if(erroSyncReg) erros.push({ onde: "Registos de saídas", e: erroSyncReg });
+  if(erroSyncManut) erros.push({ onde: "Manutenções", e: erroSyncManut });
+  if(!erros.length){
+    banner.className = "sync-banner on";
+    texto.textContent = "sincronizado em tempo real (Firebase)";
+    det.style.display = "none";
+    det.innerHTML = "";
+    return;
+  }
+  banner.className = "sync-banner off";
+  texto.textContent = "erro de sincronização (" + erros[0].e.curto + ") — toca para ver o detalhe";
+  det.innerHTML = erros.map(x =>
+    '<div><strong>' + escapeHtml(x.onde) + ':</strong> ' + escapeHtml(x.e.causa) +
+    '<br><span class="sync-tecnico">' + escapeHtml(x.e.tecnico) + '</span></div>').join("") +
+    '<div class="actions-row"><button class="secondary" type="button" onclick="tentarSyncNovamente()">Tentar novamente</button><button class="secondary" type="button" onclick="abrirConfig()">Configurações</button></div>' +
+    '<div class="sync-nota">Enquanto o erro durar, a app usa a cópia guardada neste dispositivo.</div>';
+  det.style.display = "block";
+}
+function alternarSyncDetalhe(){
+  const det = document.getElementById("syncDetalhe");
+  if(!det.innerHTML) return;
+  det.style.display = det.style.display === "none" ? "block" : "none";
+}
+function tentarSyncNovamente(){
+  if(db && sessaoIniciada){
+    erroSyncReg = null;
+    erroSyncManut = null;
+    document.getElementById("syncBannerTexto").textContent = "a ligar ao Firebase…";
+    document.getElementById("syncDetalhe").style.display = "none";
+    ligarListenersFirebase();
+  } else {
+    location.reload();
+  }
+}
+
+function ligarListenersFirebase(){
+  if(unsubReg){ try{ unsubReg(); }catch(e){} unsubReg = null; }
+  if(unsubManut){ try{ unsubManut(); }catch(e){} unsubManut = null; }
+  unsubReg = db.collection(COLECAO).onSnapshot(snapshot => {
+    erroSyncReg = null;
+    registos = snapshot.docs.map(d => d.data());
+    registosProntos = true;
+    renderLista();
+    construirFiltroAno();
+    atualizarAlertaAtrasados();
+    atualizarBannerSync();
+  }, err => {
+    erroSyncReg = explicarErroFirebase(err);
+    carregarRegistosLocal();
+    atualizarBannerSync();
+  });
+  unsubManut = db.collection(MANUT_COLECAO).onSnapshot(snapshot => {
+    erroSyncManut = null;
+    manutencoes = snapshot.docs.map(d => d.data());
+    manutProntas = true;
+    atualizarAlertaManutencao();
+    renderManutencao();
+    atualizarBannerSync();
+  }, err => {
+    erroSyncManut = explicarErroFirebase(err);
+    carregarManutLocal();
+    atualizarAlertaManutencao();
+    renderManutencao();
+    atualizarBannerSync();
+  });
+}
+
+let auth = null;
+let sessaoIniciada = false;
+
+function desligarListenersFirebase(){
+  if(unsubReg){ try{ unsubReg(); }catch(e){} unsubReg = null; }
+  if(unsubManut){ try{ unsubManut(); }catch(e){} unsubManut = null; }
+}
+
+function explicarErroLogin(e){
+  const c = e && e.code ? String(e.code) : "";
+  if(c === "auth/invalid-email") return "O email não é válido.";
+  if(c === "auth/invalid-credential" || c === "auth/wrong-password" || c === "auth/user-not-found" || c === "auth/invalid-login-credentials")
+    return "Email ou palavra-passe incorretos.";
+  if(c === "auth/user-disabled") return "Esta conta foi desativada.";
+  if(c === "auth/too-many-requests") return "Demasiadas tentativas. Aguarda uns minutos ou repõe a palavra-passe.";
+  if(c === "auth/network-request-failed") return "Sem ligação à internet.";
+  if(c === "auth/operation-not-allowed")
+    return "O início de sessão por email e palavra-passe não está ativo no Firebase (Authentication → Método de início de sessão → Email/palavra-passe).";
+  if(c === "auth/api-key-not-valid" || c === "auth/invalid-api-key")
+    return "A chave (apiKey) da configuração não é válida. Confirma em Configurações.";
+  return "Não foi possível iniciar sessão (" + (c || "erro desconhecido") + ").";
+}
+
+async function entrarFirebase(ev){
+  if(ev) ev.preventDefault();
+  const email = document.getElementById("loginEmail").value.trim();
+  const senha = document.getElementById("loginSenha").value;
+  const msg = document.getElementById("loginErro");
+  const btn = document.getElementById("loginBtn");
+  msg.className = "cfg-erro";
+  msg.textContent = "";
+  if(!email || !senha){ msg.textContent = "Indica o email e a palavra-passe."; return false; }
+  if(!auth){ msg.textContent = "A ligação ao Firebase não está pronta. Abre as Configurações para verificar."; return false; }
+  btn.disabled = true;
+  btn.textContent = "A entrar…";
+  try{
+    await auth.signInWithEmailAndPassword(email, senha);
+    document.getElementById("loginSenha").value = "";
+  }catch(e){
+    console.error("Firebase login:", e && e.code, e && e.message);
+    msg.textContent = explicarErroLogin(e);
+  }
+  btn.disabled = false;
+  btn.textContent = "Entrar";
+  return false;
+}
+
+async function recuperarSenha(){
+  const email = document.getElementById("loginEmail").value.trim();
+  const msg = document.getElementById("loginErro");
+  msg.className = "cfg-erro";
+  if(!email){ msg.textContent = "Escreve primeiro o teu email e toca outra vez em “Esqueci-me da palavra-passe”."; return; }
+  if(!auth){ msg.textContent = "A ligação ao Firebase não está pronta. Abre as Configurações para verificar."; return; }
+  try{
+    await auth.sendPasswordResetEmail(email);
+    msg.className = "cfg-ok";
+    msg.textContent = "Se existir uma conta com esse email, enviámos uma ligação para repor a palavra-passe.";
+  }catch(e){
+    msg.textContent = explicarErroLogin(e);
+  }
+}
+
+async function terminarSessao(){
+  if(!auth) return;
+  try{ await auth.signOut(); }catch(e){ console.error("Firebase signOut:", e); }
+  fecharConfig();
+}
+
+function aoMudarSessao(user){
+  const chip = document.getElementById("sessao");
+  const overlay = document.getElementById("loginOverlay");
+  if(user){
+    sessaoIniciada = true;
+    document.getElementById("sessaoEmail").textContent = user.email || "sessão iniciada";
+    chip.style.display = "inline-flex";
+    overlay.style.display = "none";
+    erroSyncReg = null;
+    erroSyncManut = null;
+    document.getElementById("syncBannerTexto").textContent = "a ligar ao Firebase…";
+    ligarListenersFirebase();
+    if(editandoId === null) atualizarSeqPreview();
+  } else {
+    sessaoIniciada = false;
+    chip.style.display = "none";
+    desligarListenersFirebase();
+    registos = [];
+    manutencoes = [];
+    registosProntos = false;
+    manutProntas = false;
+    erroSyncReg = null;
+    erroSyncManut = null;
+    renderLista();
+    atualizarAlertaAtrasados();
+    document.getElementById("syncBanner").className = "sync-banner off";
+    document.getElementById("syncBannerTexto").textContent = "sessão não iniciada";
+    const det = document.getElementById("syncDetalhe");
+    det.style.display = "none";
+    det.innerHTML = "";
+    overlay.style.display = "flex";
+    setTimeout(() => { const f = document.getElementById("loginEmail"); if(f) f.focus(); }, 50);
+  }
+}
+
 function iniciarFirebase(){
   const banner = document.getElementById("syncBanner");
   const texto = document.getElementById("syncBannerTexto");
+  document.getElementById("loginLogo").src = document.getElementById("brandLogo").src;
   if(!firebaseAtivo){
     banner.className = "sync-banner off";
     texto.textContent = "modo local — sincronização não configurada";
@@ -822,45 +1114,94 @@ function iniciarFirebase(){
     firebase.initializeApp(firebaseConfig);
     db = firebase.firestore();
     db.enablePersistence().catch(()=>{});
-    banner.className = "sync-banner on";
-    texto.textContent = "sincronizado em tempo real (Firebase)";
-    db.collection(COLECAO).onSnapshot(snapshot => {
-      registos = snapshot.docs.map(d => d.data());
-      registosProntos = true;
-      renderLista();
-      construirFiltroAno();
-      atualizarAlertaAtrasados();
-    }, err => {
-      banner.className = "sync-banner off";
-      texto.textContent = "erro de sincronização — a usar cópia local";
-      carregarLocal();
-    });
-    db.collection(MANUT_COLECAO).onSnapshot(snapshot => {
-      manutencoes = snapshot.docs.map(d => d.data());
-      manutProntas = true;
-      atualizarAlertaManutencao();
-      renderManutencao();
-    }, err => {
-      carregarManutLocal();
-      atualizarAlertaManutencao();
-      renderManutencao();
-    });
+    auth = firebase.auth();
   }catch(e){
-    banner.className = "sync-banner off";
-    texto.textContent = "erro de sincronização — a usar cópia local";
+    erroSyncReg = explicarErroFirebase(e);
+    erroSyncManut = erroSyncReg;
+    atualizarBannerSync();
     carregarLocal();
+    return;
   }
+  texto.textContent = "a verificar sessão…";
+  auth.onAuthStateChanged(aoMudarSessao, err => {
+    erroSyncReg = explicarErroFirebase(err);
+    erroSyncManut = erroSyncReg;
+    atualizarBannerSync();
+    carregarLocal();
+  });
+  window.addEventListener("online", () => { if(sessaoIniciada && (erroSyncReg || erroSyncManut)) tentarSyncNovamente(); });
 }
 
-function carregarLocal(){
-  carregarManutLocal();
+// ---------- Configurações (firebaseConfig guardado por dispositivo) ----------
+function analisarConfigFirebase(texto){
+  const t = String(texto || "").trim();
+  if(!t) return { erro: "Cola aqui o bloco firebaseConfig que o Firebase te mostra." };
+  const cfg = {};
+  const re = /["']?([A-Za-z]+)["']?\s*:\s*["']([^"']*)["']/g;
+  let m;
+  while((m = re.exec(t)) !== null){
+    if(CONFIG_CHAVES.indexOf(m[1]) >= 0) cfg[m[1]] = m[2].trim();
+  }
+  if(!cfg.apiKey) return { erro: "Não encontrei o campo apiKey. Cola o bloco completo do Firebase." };
+  if(!cfg.projectId) return { erro: "Não encontrei o campo projectId. Cola o bloco completo do Firebase." };
+  if(!cfg.authDomain) cfg.authDomain = cfg.projectId + ".firebaseapp.com";
+  return { cfg: cfg };
+}
+function configEmTexto(c){
+  return "{\n" + CONFIG_CHAVES.filter(k => c[k]).map(k => '  ' + k + ': "' + c[k] + '"').join(",\n") + "\n}";
+}
+function abrirConfig(){
+  const estado = document.getElementById("cfgEstado");
+  const ta = document.getElementById("cfgTexto");
+  document.getElementById("cfgErro").textContent = "";
+  if(origemConfig === "desativada"){
+    estado.textContent = "Sincronização desativada: os dados ficam só neste dispositivo.";
+    ta.value = "";
+  } else {
+    estado.textContent = (origemConfig === "guardada"
+      ? "A usar a configuração guardada neste dispositivo"
+      : "A usar a configuração incluída na app") + " (projeto: " + firebaseConfig.projectId + ").";
+    ta.value = configEmTexto(firebaseConfig);
+  }
+  const blocoSessao = document.getElementById("cfgSessao");
+  blocoSessao.style.display = sessaoIniciada ? "block" : "none";
+  if(sessaoIniciada) document.getElementById("cfgSessaoEmail").textContent = "Sessão iniciada como " + document.getElementById("sessaoEmail").textContent + ".";
+  document.getElementById("modalConfig").style.display = "flex";
+}
+function fecharConfig(){
+  const m = document.getElementById("modalConfig");
+  if(m) m.style.display = "none";
+}
+function guardarConfigFirebase(){
+  const r = analisarConfigFirebase(document.getElementById("cfgTexto").value);
+  if(r.erro){ document.getElementById("cfgErro").textContent = r.erro; return; }
+  try{ localStorage.setItem(CONFIG_KEY, JSON.stringify(r.cfg)); }
+  catch(e){ document.getElementById("cfgErro").textContent = "Não foi possível guardar neste dispositivo (armazenamento bloqueado)."; return; }
+  location.reload();
+}
+function reporConfigPadrao(){
+  try{ localStorage.removeItem(CONFIG_KEY); }catch(e){}
+  location.reload();
+}
+function desativarSincronizacao(){
+  if(!confirm("Desativar a sincronização? Os registos passam a ficar só neste dispositivo.")) return;
+  try{ localStorage.setItem(CONFIG_KEY, "{}"); }catch(e){}
+  location.reload();
+}
+
+function carregarRegistosLocal(){
   try{
     const raw = localStorage.getItem(STORAGE_KEY);
     registos = raw ? JSON.parse(raw) : [];
   }catch(e){ registos = []; }
+  registosProntos = true;
   renderLista();
   construirFiltroAno();
   atualizarAlertaAtrasados();
+}
+function carregarLocal(){
+  carregarManutLocal();
+  carregarRegistosLocal();
 }
 function guardarStorageLocal(){
   localStorage.setItem(STORAGE_KEY, JSON.stringify(registos));
@@ -2579,7 +2920,7 @@ function configurarTooltipsViz(){
   raiz.addEventListener("focusout", esconder);
   window.addEventListener("scroll", esconder, true);
   document.addEventListener("keydown", e => {
-    if(e.key === "Escape"){ esconder(); fecharFicha(); fecharModalManutencao(); }
+    if(e.key === "Escape"){ esconder(); fecharFicha(); fecharModalManutencao(); fecharConfig(); }
   });
 }
 
