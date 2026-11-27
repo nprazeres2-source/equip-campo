@@ -85,11 +85,13 @@
     background:var(--panel);
     border-radius:8px;
     padding:3px;
-    max-width:520px;
+    max-width:760px;
+    flex-wrap:wrap;
   }
   nav.tabs button{
-    flex:1;
-    padding:9px 8px;
+    flex:1 0 auto;
+    white-space:nowrap;
+    padding:9px 12px;
     background:transparent;
     border:none;
     color:var(--text-dim);
@@ -329,6 +331,85 @@
     .field-row{grid-template-columns:1fr;}
   }
 
+
+  /* ---------- Pesquisas & Estatísticas ---------- */
+  :root{
+    --viz-1:#338ced;
+    --viz-mar:#338ced;
+    --viz-terra:#e76624;
+    --viz-ambos:#00a888;
+    --viz-neutro:#7d9387;
+    --viz-ok:#0aac23;
+    --viz-reparar:#f18a59;
+    --viz-avaria:#dc3c3d;
+    --viz-grid:#34493d;
+    --viz-axis:#4b6256;
+  }
+  input[type=search]{
+    background:var(--panel);border:1px solid var(--line);color:var(--text);
+    padding:9px 10px;border-radius:6px;font-family:var(--sans);font-size:0.92rem;
+  }
+  input[type=search]:focus{outline:2px solid var(--sea);outline-offset:1px;}
+  .list-toolbar input[type=search]{flex:1;min-width:140px;}
+  .pq-vistas{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 12px;}
+  .pq-vistas button{
+    background:var(--panel);border:1px solid var(--line);color:var(--text-dim);
+    padding:8px 12px;border-radius:7px;font-size:0.85rem;cursor:pointer;
+  }
+  .pq-vistas button.on{background:var(--sea-dim);border-color:var(--sea);color:var(--text);}
+  .pq-vistas button span{font-family:var(--mono);margin-left:6px;}
+  .pq-nota{color:var(--text-dim);font-size:0.76rem;margin:8px 0 0;}
+  .viz-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-bottom:14px;}
+  .viz-tile{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px;}
+  .viz-tile .v{font-size:1.6rem;font-weight:700;line-height:1.1;}
+  .viz-tile .l{font-size:0.78rem;color:var(--text-dim);margin-top:4px;}
+  .viz-tile .s{font-size:0.72rem;color:var(--text-dim);margin-top:2px;}
+  .viz-tile.alerta .v{color:var(--warn);}
+  .viz-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start;}
+  .viz-card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin-bottom:12px;min-width:0;}
+  .viz-grid .viz-card{margin-bottom:0;}
+  .viz-grid + .viz-card, .viz-card + .viz-grid, .viz-grid + .viz-grid{margin-top:12px;}
+  .viz-card h3{margin:0;font-size:0.92rem;}
+  .viz-card .sub{color:var(--text-dim);font-size:0.76rem;margin:2px 0 12px;}
+  .viz-vazio{color:var(--text-dim);font-size:0.85rem;padding:8px 0;}
+  .viz-tabela summary{cursor:pointer;color:var(--text-dim);font-size:0.76rem;margin-top:12px;}
+  .viz-tabela table{margin-top:8px;}
+  .hb-row{display:grid;grid-template-columns:minmax(90px,40%) 1fr;align-items:center;gap:10px;padding:5px 4px;border-radius:5px;}
+  .hb-row:hover,.hb-row:focus-visible{background:var(--panel-2);}
+  .hb-label{font-size:0.8rem;line-height:1.25;overflow-wrap:anywhere;}
+  .hb-track{display:flex;align-items:center;gap:8px;min-width:0;}
+  .hb-bar{height:14px;min-width:2px;border-radius:0 4px 4px 0;background:var(--viz-1);flex:0 0 auto;}
+  .hb-val{font-size:0.78rem;font-variant-numeric:tabular-nums;}
+  .col-wrap{position:relative;padding-top:16px;}
+  .col-grid{position:absolute;left:0;right:0;top:16px;height:160px;pointer-events:none;}
+  .col-grid > div{position:absolute;left:34px;right:0;border-top:1px solid var(--viz-grid);}
+  .col-grid > div span{position:absolute;left:-34px;width:28px;text-align:right;top:-8px;font-size:0.68rem;color:var(--text-dim);}
+  .col-chart{position:relative;display:flex;align-items:flex-end;gap:4px;height:160px;margin-left:34px;border-bottom:1px solid var(--viz-axis);}
+  .col-slot{position:relative;flex:1;height:100%;display:flex;align-items:flex-end;justify-content:center;border-radius:4px;}
+  .col-slot:hover,.col-slot:focus-visible{background:rgba(255,255,255,0.05);}
+  .col-bar{width:100%;max-width:24px;background:var(--viz-1);border-radius:4px 4px 0 0;min-height:0;}
+  .col-peak{position:absolute;left:0;right:0;text-align:center;font-size:0.72rem;font-weight:600;}
+  .col-labels{display:flex;gap:4px;margin:6px 0 0 34px;}
+  .col-labels div{flex:1;text-align:center;font-size:0.7rem;color:var(--text-dim);}
+  .seg{display:flex;gap:2px;height:28px;}
+  .seg-part{border-radius:4px;display:flex;align-items:center;padding-left:8px;font-size:0.76rem;font-weight:600;white-space:nowrap;min-width:0;}
+  .seg-part:focus-visible{outline:2px solid var(--text);outline-offset:1px;}
+  .legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:0.78rem;color:var(--text-dim);}
+  .legend i{width:10px;height:10px;border-radius:3px;display:inline-block;margin-right:6px;}
+  .viz-tip{
+    position:fixed;z-index:60;pointer-events:none;background:#0F1A14;color:var(--text);
+    border:1px solid var(--line);border-radius:6px;padding:6px 9px;font-size:0.78rem;line-height:1.35;
+    max-width:260px;box-shadow:0 4px 14px rgba(0,0,0,0.45);
+  }
+  .ficha-sub{color:var(--text-dim);font-size:0.82rem;margin:-4px 0 12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;}
+  .ficha-hist{margin:14px 0 6px;font-size:0.88rem;}
+  .table-wrap .status-pill{white-space:nowrap;display:inline-block;}
+  .pq-detalhe{font-size:0.74rem;color:var(--text-dim);margin-top:3px;min-width:150px;}
+  .pq-data{display:flex;flex-direction:column;gap:3px;flex:1;min-width:140px;font-size:0.78rem;color:var(--text-dim);}
+  .pq-data input{flex:1;min-width:0;}
+  @media (max-width:700px){
+    .viz-grid{grid-template-columns:1fr;}
+  }
   button:disabled{opacity:0.45;cursor:not-allowed;}
   .alerta-manut{background:var(--land);color:#2A1F0C;margin-left:6px;}
   .status-pill.neutro{background:var(--panel-2);color:var(--text-dim);border:1px solid var(--line);}
@@ -377,6 +458,8 @@
     <button id="tabNovo" class="active" onclick="switchTab('novo')">Novo registo</button>
     <button id="tabLista" onclick="switchTab('lista')">Histórico</button>
     <button id="tabManut" onclick="switchTab('manut')">Manutenção</button>
+    <button id="tabPesq" onclick="switchTab('pesq')">Pesquisas</button>
+    <button id="tabStats" onclick="switchTab('stats')">Estatísticas</button>
   </nav>
 </header>
 
@@ -531,6 +614,51 @@
     <div id="manutHistVazio" class="empty-state" style="display:none;">Ainda não há manutenções registadas.</div>
   </section>
 
+  <!-- ==================== PESQUISAS ==================== -->
+  <section id="secPesq">
+    <p class="manut-intro">Procura por equipamento, código, utilizador ou observação e cruza com famílias, datas e estado. Toca em "Ficha" para ver tudo o que aconteceu a um equipamento.</p>
+    <div class="list-toolbar">
+      <input type="search" id="pqTexto" placeholder="Equipamento, código, utilizador ou observação..." oninput="renderPesquisas()">
+    </div>
+    <div class="list-toolbar">
+      <select id="pqFamilia" onchange="renderPesquisas()"></select>
+      <select id="pqAno" onchange="renderPesquisas()"></select>
+      <label class="pq-data">Desde <input type="date" id="pqDe" onchange="renderPesquisas()"></label>
+      <label class="pq-data">Até <input type="date" id="pqAte" onchange="renderPesquisas()"></label>
+    </div>
+    <div class="list-toolbar">
+      <input type="text" id="pqUtilizador" list="pqUtilizadores" placeholder="Utilizador..." oninput="renderPesquisas()">
+      <datalist id="pqUtilizadores"></datalist>
+      <select id="pqLocal" onchange="renderPesquisas()">
+        <option value="">Mar e terra</option>
+        <option value="mar">Só mar</option>
+        <option value="terra">Só terra</option>
+      </select>
+      <select id="pqEstado" onchange="renderPesquisas()">
+        <option value="">Todos os estados</option>
+        <option value="emcampo">Em campo (por devolver)</option>
+        <option value="atrasado">Atrasados (+6 meses)</option>
+        <option value="devolvido">Devolvido</option>
+      </select>
+      <button class="secondary" onclick="limparPesquisas()">Limpar</button>
+    </div>
+    <div class="pq-vistas">
+      <button id="pqVerEquip" class="on" onclick="mudarVistaPesq('equip')">Equipamentos<span id="pqContEquip">0</span></button>
+      <button id="pqVerSaidas" onclick="mudarVistaPesq('saidas')">Saídas<span id="pqContSaidas">0</span></button>
+      <button id="pqVerManut" onclick="mudarVistaPesq('manut')">Manutenções<span id="pqContManut">0</span></button>
+    </div>
+    <div id="pqResultados"></div>
+    <p class="pq-nota">Os filtros de local e estado aplicam-se às saídas. Nas manutenções, o utilizador é o responsável e as datas são as da manutenção.</p>
+  </section>
+
+  <!-- ==================== ESTATÍSTICAS ==================== -->
+  <section id="secStats">
+    <div class="list-toolbar">
+      <select id="stAno" onchange="renderEstatisticas()"></select>
+    </div>
+    <div id="stConteudo"></div>
+  </section>
+
 </main>
 
 <footer class="hint">Se a sincronização Firebase estiver configurada, os registos ficam partilhados em tempo real entre todos os dispositivos. Sem configuração, os dados ficam só neste dispositivo (armazenamento local). Usa "Exportar CSV" regularmente para teres uma cópia de segurança.</footer>
@@ -574,191 +702,20 @@
   </div>
 </div>
 
+<div id="modalFicha" class="modal-overlay" style="display:none;" onclick="if(event.target===this)fecharFicha()">
+  <div class="modal-box" style="max-width:760px;">
+    <div id="fichaConteudo"></div>
+    <div class="actions-row">
+      <button class="secondary" type="button" onclick="fecharFicha()">Fechar</button>
+      <button class="primary" type="button" id="btnFichaManut" style="margin-top:0;display:none;">Registar manutenção</button>
+    </div>
+  </div>
+</div>
+
+<div id="vizTip" class="viz-tip" role="tooltip" style="display:none;"></div>
+
 <div id="areaImpressao"></div>
 
-<script>
-/* ===== ACESSO COM CONTA — Firebase Authentication (projeto equip-campo) =====
-   Só quem tiver conta confirmada E estiver na lista de acessos desta app
-   consegue ler/gravar na base de dados. A lista é gerida pelo administrador
-   (botão 👤 no canto inferior esquerdo → Gerir acessos).                    */
-const ACESSO=(()=>{
- const ADMIN='nuno.mm.prazeres@azores.gov.pt';
- const APPS={equipamento:'Equipamento de Campo',diario:'Diário de Viatura',cagarro:'SOS Cagarro'};
- const SDK='https://www.gstatic.com/firebasejs/10.12.2/';
- let prom=null,key='',auth=null,db=null,feito=null,ui=null,user=null,ehAdmin=false;
- const h=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- const LSK=()=>'acesso.ok.'+key;
- const lerOk=()=>{try{return localStorage.getItem(LSK())||''}catch(e){return ''}};
- const guardarOk=em=>{try{localStorage.setItem(LSK(),em)}catch(e){}};
- const esquecerOk=()=>{try{localStorage.removeItem(LSK())}catch(e){}};
- function carregar(src){return new Promise((ok,ko)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>{s.remove();ko(new Error('sem rede'))};document.head.appendChild(s)})}
- async function sdk(){
-  if(typeof firebase==='undefined')await carregar(SDK+'firebase-app-compat.js');
-  if(!firebase.auth)await carregar(SDK+'firebase-auth-compat.js');
-  if(!firebase.firestore)await carregar(SDK+'firebase-firestore-compat.js');
- }
- function montar(){
-  if(ui)return ui;
-  const st=document.createElement('style');
-  st.textContent=`#acx{position:fixed;inset:0;z-index:2147483000;background:rgba(12,18,16,.88);display:flex;align-items:center;justify-content:center;padding:16px;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#1b1f1d;text-align:left}
-#acx[hidden],#acxChip[hidden]{display:none!important}
-#acx .c{background:#fff;border-radius:14px;max-width:390px;width:100%;padding:22px;box-shadow:0 12px 40px rgba(0,0,0,.45);max-height:92vh;overflow:auto;box-sizing:border-box}
-#acx h2{margin:0 0 6px;font-size:19px;color:#1b1f1d}#acx p{margin:8px 0;color:#3d4440}
-#acx label{display:block;margin:12px 0 4px;font-size:13px;font-weight:600;color:#333}
-#acx input,#acx textarea{width:100%;box-sizing:border-box;padding:11px;border:1px solid #b9c0bc;border-radius:9px;font:inherit;color:#111;background:#fff}
-#acx textarea{min-height:84px;font-size:13px;resize:vertical}
-#acx button{display:block;font:inherit;border:0;border-radius:9px;padding:11px 14px;cursor:pointer;margin-top:12px;width:100%}
-#acx button:disabled{opacity:.6}
-#acx .p{background:#1f6f4a;color:#fff;font-weight:600}#acx .s{background:#e9eeeb;color:#1b1f1d}
-#acx .l{background:none;color:#1f6f4a;padding:6px;margin-top:4px;text-decoration:underline}
-#acx .e{color:#b3261e;font-size:14px;margin-top:8px;min-height:1em}#acx .ok{color:#1f6f4a}
-#acxChip{position:fixed;left:8px;bottom:8px;z-index:2147482000;background:rgba(0,0,0,.6);color:#fff;border:0;border-radius:99px;padding:5px 11px;font:12px system-ui,sans-serif;cursor:pointer;max-width:55vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-@media print{#acx,#acxChip{display:none!important}}`;
-  document.head.appendChild(st);
-  const d=document.createElement('div');d.id='acx';d.hidden=true;
-  d.innerHTML='<div class="c" role="dialog" aria-modal="true"></div>';
-  const chip=document.createElement('button');chip.id='acxChip';chip.type='button';chip.hidden=true;chip.title='Conta';chip.onclick=()=>menu();
-  document.body.append(d,chip);
-  ui={d,c:d.firstChild,chip};return ui;
- }
- const $c=s=>ui.c.querySelector(s);
- function ecra(html){montar();ui.c.innerHTML=html;ui.d.hidden=false;const i=ui.c.querySelector('input');if(i)setTimeout(()=>i.focus(),60)}
- function fechar(){if(ui)ui.d.hidden=true}
- function erro(e){
-  const m={'auth/invalid-credential':'Email ou palavra-passe errados.','auth/invalid-login-credentials':'Email ou palavra-passe errados.','auth/wrong-password':'Email ou palavra-passe errados.','auth/user-not-found':'Email ou palavra-passe errados.','auth/invalid-email':'Email inválido.','auth/missing-email':'Escreva o email.','auth/missing-password':'Escreva a palavra-passe.','auth/email-already-in-use':'Já existe uma conta com este email. Use "Entrar".','auth/weak-password':'A palavra-passe precisa de pelo menos 6 caracteres.','auth/too-many-requests':'Demasiadas tentativas. Aguarde uns minutos.','auth/network-request-failed':'Sem ligação à internet.','auth/user-disabled':'Esta conta foi desativada.'};
-  return m[e&&e.code]||('Erro: '+((e&&(e.code||e.message))||e));
- }
- function sair(){auth.signOut().then(()=>location.reload())}
-
- function ecraLogin(modo){
-  const criar=modo==='criar';
-  ecra(`<h2>${h(APPS[key])}</h2>
-<p>${criar?'Criar conta nova. Depois confirme o email e peça acesso ao administrador.':'Entre com a sua conta. Se já usa a Rampa-P, é a mesma conta.'}</p>
-<form novalidate><label for="acxEm">Email</label><input id="acxEm" type="email" name="em" autocomplete="username" autocapitalize="off">
-<label for="acxPw">Palavra-passe</label><input id="acxPw" type="password" name="pw" autocomplete="${criar?'new-password':'current-password'}">
-${criar?'<label for="acxPw2">Repetir palavra-passe</label><input id="acxPw2" type="password" name="pw2" autocomplete="new-password">':''}
-<div class="e"></div><button class="p" type="submit">${criar?'Criar conta':'Entrar'}</button></form>
-${criar?'<button class="l" type="button" data-a="entrar">Já tenho conta</button>':'<button class="l" type="button" data-a="criar">Criar conta</button><button class="l" type="button" data-a="rec">Esqueci-me da palavra-passe</button>'}`);
-  const f=$c('form'),er=$c('.e'),F=f.elements;
-  f.onsubmit=async ev=>{
-   ev.preventDefault();er.textContent='';
-   const em=F.em.value.trim(),pw=F.pw.value;
-   if(criar&&pw!==F.pw2.value){er.textContent='As palavras-passe não coincidem.';return}
-   const b=f.querySelector('button');b.disabled=true;
-   try{
-    if(criar){const r=await auth.createUserWithEmailAndPassword(em,pw);await r.user.sendEmailVerification();ecraVerificar(r.user)}
-    else await auth.signInWithEmailAndPassword(em,pw);
-   }catch(e){er.textContent=erro(e);b.disabled=false}
-  };
-  ui.c.querySelectorAll('[data-a]').forEach(b=>b.onclick=async()=>{
-   const a=b.dataset.a;
-   if(a!=='rec')return ecraLogin(a);
-   const em=F.em.value.trim();
-   if(!em){er.textContent='Escreva o seu email e carregue outra vez em "Esqueci-me".';return}
-   try{await auth.sendPasswordResetEmail(em);er.innerHTML='<span class="ok">Se a conta existir, recebe um email para definir nova palavra-passe.</span>'}
-   catch(e){er.textContent=erro(e)}
-  });
- }
-
- function ecraVerificar(u){
-  ecra(`<h2>Confirme o seu email</h2>
-<p>Enviámos uma mensagem para <b>${h(u.email)}</b>. Abra o link que lá está (veja também o spam) e depois carregue em "Já confirmei".</p>
-<div class="e"></div><button class="p" type="button" data-a="ok">Já confirmei</button>
-<button class="s" type="button" data-a="re">Enviar outra vez</button><button class="l" type="button" data-a="out">Sair / usar outra conta</button>`);
-  const er=$c('.e');
-  $c('[data-a=ok]').onclick=async()=>{
-   try{await u.reload();const c=auth.currentUser;
-    if(c&&c.emailVerified){await c.getIdToken(true);verificarAcesso(c)}
-    else er.textContent='O email ainda não aparece como confirmado.'}
-   catch(e){er.textContent=erro(e)}
-  };
-  $c('[data-a=re]').onclick=async()=>{try{await u.sendEmailVerification();er.innerHTML='<span class="ok">Email enviado.</span>'}catch(e){er.textContent=erro(e)}};
-  $c('[data-a=out]').onclick=sair;
- }
-
- async function verificarAcesso(u){
-  const em=(u.email||'').toLowerCase();
-  if(em===ADMIN)return pronto(u,true);
-  ecra('<h2>A verificar acesso…</h2>');
-  try{
-   const d=await db.collection('apps_config').doc('acessos').get();
-   const lista=((d.exists&&d.data()[key])||[]).map(x=>String(x).toLowerCase());
-   if(lista.includes(em)){guardarOk(em);return pronto(u,false)}
-   esquecerOk();semAcesso(em);
-  }catch(e){
-   if(e.code==='permission-denied'){esquecerOk();return semAcesso(em)}
-   if(lerOk()===em)return pronto(u,false); // sem rede, mas já tinha acesso confirmado neste equipamento
-   ecra(`<h2>Sem ligação</h2><p>Não foi possível confirmar o acesso. Verifique a internet.</p>
-<button class="p" type="button" data-a="r">Tentar outra vez</button><button class="l" type="button" data-a="out">Sair</button>`);
-   $c('[data-a=r]').onclick=()=>verificarAcesso(u);$c('[data-a=out]').onclick=sair;
-  }
- }
- function semAcesso(em){
-  ecra(`<h2>Sem acesso</h2><p>A conta <b>${h(em)}</b> ainda não tem acesso a <b>${h(APPS[key])}</b>.</p>
-<p>Peça ao administrador para a acrescentar e depois carregue em "Tentar outra vez".</p>
-<button class="p" type="button" data-a="r">Tentar outra vez</button><button class="l" type="button" data-a="out">Sair / usar outra conta</button>`);
-  $c('[data-a=r]').onclick=()=>verificarAcesso(auth.currentUser);$c('[data-a=out]').onclick=sair;
- }
- function pronto(u,adm){
-  user=u;ehAdmin=adm;fechar();
-  ui.chip.textContent='👤 '+u.email;ui.chip.hidden=false;
-  if(feito){const f=feito;feito=null;f(u)}
- }
-
- function menu(){
-  if(!user)return;
-  ecra(`<h2>Conta</h2><p>${h(user.email)}${ehAdmin?' · administrador':''}</p>
-${ehAdmin?'<button class="s" type="button" data-a="g">Gerir acessos</button>':''}
-<button class="s" type="button" data-a="out">Terminar sessão</button><button class="p" type="button" data-a="x">Fechar</button>`);
-  if(ehAdmin)$c('[data-a=g]').onclick=gerir;
-  $c('[data-a=out]').onclick=()=>{if(confirm('Terminar sessão neste equipamento?'))sair()};
-  $c('[data-a=x]').onclick=fechar;
- }
- async function gerir(){
-  ecra('<h2>A carregar…</h2>');
-  const ref=db.collection('apps_config').doc('acessos');let d={};
-  try{const s=await ref.get({source:'server'});d=s.exists?s.data():{}}
-  catch(e){ecra(`<h2>Gerir acessos</h2><p class="e">Não foi possível ler a lista (${h(e.code||e.message)}). É preciso internet.</p><button class="p" type="button" data-a="x">Fechar</button>`);$c('[data-a=x]').onclick=fechar;return}
-  ecra(`<h2>Gerir acessos</h2><p>Um email por linha. Cada pessoa cria a sua conta na app e confirma o email; depois basta estar aqui na lista.</p>
-${Object.entries(APPS).map(([k,n])=>`<label>${h(n)}</label><textarea data-k="${k}" spellcheck="false" autocapitalize="off">${h((d[k]||[]).join('\n'))}</textarea>`).join('')}
-<div class="e"></div><button class="p" type="button" data-a="s">Guardar</button><button class="l" type="button" data-a="x">Fechar</button>`);
-  const er=$c('.e');
-  $c('[data-a=x]').onclick=fechar;
-  $c('[data-a=s]').onclick=async()=>{
-   const o={alteradoEm:new Date().toISOString()};
-   ui.c.querySelectorAll('textarea').forEach(t=>{o[t.dataset.k]=[...new Set(t.value.split(/[\s,;]+/).map(x=>x.trim().toLowerCase()).filter(x=>/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(x)))]});
-   try{await ref.set(o,{merge:true});er.innerHTML='<span class="ok">Lista guardada.</span>'}
-   catch(e){er.textContent='Erro ao guardar: '+(e.code||e.message)}
-  };
- }
-
- /* Chamar antes de ligar ao Firestore. Resolve quando há sessão autorizada
-    (ou com null se o Firebase não carregar por falta de rede — a app segue no modo local). */
- function entrar(cfg,k){
-  if(prom)return prom;
-  key=k;
-  prom=new Promise(res=>{
-   feito=res;
-   (async()=>{
-    montar();ecra('<h2>A ligar…</h2>');
-    try{await sdk()}catch(e){fechar();feito=null;res(null);return}
-    const app=firebase.apps.length?firebase.app():firebase.initializeApp(cfg);
-    auth=firebase.auth(app);auth.languageCode='pt';
-    db=firebase.firestore(app);
-    try{await db.enablePersistence({synchronizeTabs:true})}catch(e){}
-    auth.onAuthStateChanged(u=>{
-     if(!u){if(user){location.reload();return}ecraLogin('entrar');return}
-     if(user)return;
-     if(!u.emailVerified){ecraVerificar(u);return}
-     verificarAcesso(u);
-    });
-   })();
-  });
-  return prom;
- }
- return {entrar};
-})();
-</script>
 <script>
 // =====================================================================
 // CONFIGURAÇÃO FIREBASE — cola aqui a tua configuração quando a tiveres.
@@ -862,8 +819,9 @@ function iniciarFirebase(){
     return;
   }
   try{
-    if(!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+    firebase.initializeApp(firebaseConfig);
     db = firebase.firestore();
+    db.enablePersistence().catch(()=>{});
     banner.className = "sync-banner on";
     texto.textContent = "sincronizado em tempo real (Firebase)";
     db.collection(COLECAO).onSnapshot(snapshot => {
@@ -1214,12 +1172,12 @@ function resumoEquipamento(equip){
 function configurarCanvas(canvas){
   function redimensionar(){
     const rect = canvas.getBoundingClientRect();
+    if(!rect.width) return;                       // separador escondido: mantém o tamanho
     const dpr = window.devicePixelRatio || 1;
-    const antigo = document.createElement("canvas");
-    antigo.width = canvas.width; antigo.height = canvas.height;
-    antigo.getContext("2d").drawImage(canvas, 0, 0);
-    canvas.width = rect.width * dpr;
-    canvas.height = 120 * dpr;
+    const w = Math.round(rect.width * dpr), h = Math.round(120 * dpr);
+    if(canvas.width === w && canvas.height === h) return;   // nada a mudar: não apaga a assinatura
+    canvas.width = w;
+    canvas.height = h;
     const ctx = canvas.getContext("2d");
     ctx.scale(dpr, dpr);
     ctx.strokeStyle = "#EDE9DC";
@@ -1822,6 +1780,7 @@ function abrirModalSelecionados(){
 function renderManutencao(){
   const tbody = document.getElementById("tbodyManut");
   if(!tbody || !registosProntos || !manutProntas) return;
+  atualizarVistasAnaliticas();
   const fam = document.getElementById("filtroManutFamilia").value;
   const est = document.getElementById("filtroManutEstado").value;
   const txt = document.getElementById("filtroManutTexto").value.trim().toLowerCase();
@@ -1972,15 +1931,670 @@ async function apagarManutencao(id){
   renderManutencao();
 }
 
+// ---------- Análise: pesquisas e estatísticas ----------
+const MESES_CURTOS = ["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
+const LIMITE_LINHAS = 400;
+let pqVista = "equip";
+let _todasUnidades = null;
+
+function normTxt(s){
+  return String(s == null ? "" : s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+}
+function escAttr(s){ return escapeHtml(s).replace(/"/g, "&quot;"); }
+function nomeGrupo(gi){ return GRUPOS[gi].nome.replace(/&amp;/g, "&"); }
+function plural(n, um, varios){ return n + " " + (n === 1 ? um : varios); }
+
+function rotuloUnidade(nome, codigo){
+  return (codigo === "sim" || codigo === "*") ? nome : nome + " (" + codigo + ")";
+}
+function chaveUnidade(itemId, valor){
+  const it = buscarItem(itemId);
+  const v = String(valor);
+  if(it && (it.tiposQuantidade || it.multiTexto || it.quantidade)) return itemId + "|*";
+  if(v.indexOf("qtd:") === 0) return itemId + "|*";
+  return itemId + "|" + v;
+}
+function listarTodasUnidades(){
+  if(_todasUnidades) return _todasUnidades;
+  const u = [];
+  GRUPOS.forEach((g, gi) => g.itens.forEach(it => {
+    const especial = it.tiposQuantidade || it.multiTexto || it.quantidade;
+    const codigos = it.codigos.length ? it.codigos : [especial ? "*" : "sim"];
+    codigos.forEach(c => u.push({
+      chave: it.id + "|" + c, itemId: it.id, codigo: c, nome: it.nome,
+      grupoIdx: gi, rotulo: rotuloUnidade(it.nome, c)
+    }));
+  }));
+  _todasUnidades = u;
+  return u;
+}
+function rotuloDaChave(chave){
+  const u = listarTodasUnidades().find(x => x.chave === chave);
+  if(u) return u.rotulo;
+  const partes = chave.split("|");
+  return rotuloUnidade(nomeItem(partes[0]), partes[1]);
+}
+function unidadesDoRegisto(r){
+  const set = new Set();
+  Object.keys(r.equipamento || {}).forEach(itemId => {
+    (r.equipamento[itemId] || []).forEach(v => set.add(chaveUnidade(itemId, v)));
+  });
+  return set;
+}
+function indexarUso(){
+  const idx = {};
+  registos.forEach(r => unidadesDoRegisto(r).forEach(ch => (idx[ch] || (idx[ch] = [])).push(r)));
+  Object.keys(idx).forEach(k => idx[k].sort((a, b) =>
+    (b.dtSaida || "").localeCompare(a.dtSaida || "") || (b.numero - a.numero)));
+  return idx;
+}
+function registoTemFamilia(r, fam){
+  return Object.keys(r.equipamento || {}).some(itemId => String(indiceGrupoDoItem(itemId)) === fam);
+}
+function diasEntre(a, b){
+  return Math.round((new Date(b + "T00:00:00Z") - new Date(a + "T00:00:00Z")) / 86400000);
+}
+function anosDisponiveis(){
+  const s = new Set();
+  registos.forEach(r => { if(r.dtSaida) s.add(r.dtSaida.slice(0, 4)); });
+  manutencoes.forEach(m => { if(m.data) s.add(m.data.slice(0, 4)); });
+  return [...s].sort().reverse();
+}
+function preencherSelectAnos(id, rotuloTodos){
+  const sel = document.getElementById(id);
+  const anos = anosDisponiveis();
+  const chave = anos.join(",");
+  if(sel.dataset.anos === chave && sel.options.length) return;
+  const atual = sel.value;
+  sel.innerHTML = '<option value="">' + rotuloTodos + '</option>' +
+    anos.map(a => '<option value="' + a + '">' + a + '</option>').join("");
+  sel.dataset.anos = chave;
+  if(anos.indexOf(atual) >= 0) sel.value = atual;
+}
+
+// ----- Pesquisas -----
+function lerFiltrosPesquisa(){
+  return {
+    tokens: normTxt(document.getElementById("pqTexto").value).split(/\s+/).filter(Boolean),
+    familia: document.getElementById("pqFamilia").value,
+    ano: document.getElementById("pqAno").value,
+    de: document.getElementById("pqDe").value,
+    ate: document.getElementById("pqAte").value,
+    utilizador: normTxt(document.getElementById("pqUtilizador").value.trim()),
+    local: document.getElementById("pqLocal").value,
+    estado: document.getElementById("pqEstado").value
+  };
+}
+function textoRegisto(r){
+  return normTxt([r.numero, r.utilizador, r.observacoes, resumoEquipamento(r.equipamento), r.dtSaida, r.dtDevolucao].join(" "));
+}
+function passaFiltrosSaida(r, f, comTexto){
+  if(f.familia && !registoTemFamilia(r, f.familia)) return false;
+  if(f.ano && (r.dtSaida || "").slice(0, 4) !== f.ano) return false;
+  if(f.de && (r.dtSaida || "") < f.de) return false;
+  if(f.ate && (r.dtSaida || "") > f.ate) return false;
+  if(f.utilizador && normTxt(r.utilizador).indexOf(f.utilizador) < 0) return false;
+  if(f.local === "mar" && !r.mar) return false;
+  if(f.local === "terra" && !r.terra) return false;
+  if(f.estado === "emcampo" && r.dtDevolucao) return false;
+  if(f.estado === "atrasado" && (r.dtDevolucao || !estaAtrasado(r.dtSaida))) return false;
+  if(f.estado === "devolvido" && !r.dtDevolucao) return false;
+  if(comTexto && f.tokens.length){
+    const t = textoRegisto(r);
+    if(!f.tokens.every(k => t.indexOf(k) >= 0)) return false;
+  }
+  return true;
+}
+function pesquisarEquipamentos(f, idx){
+  const baseIds = new Set(registos.filter(r => passaFiltrosSaida(r, f, false)).map(r => r.id));
+  const avancado = !!(f.ano || f.de || f.ate || f.utilizador || f.local || f.estado);
+  const linhas = [];
+  listarTodasUnidades().forEach(u => {
+    if(f.familia && String(u.grupoIdx) !== f.familia) return;
+    const todos = idx[u.chave] || [];
+    let match = todos.filter(r => baseIds.has(r.id));
+    const alvo = normTxt(u.rotulo + " " + nomeGrupo(u.grupoIdx));
+    const rotuloOk = f.tokens.every(k => alvo.indexOf(k) >= 0);
+    if(f.tokens.length && !rotuloOk){
+      match = match.filter(r => { const t = textoRegisto(r); return f.tokens.every(k => t.indexOf(k) >= 0); });
+      if(!match.length) return;
+    } else if(avancado && !match.length){
+      return;
+    }
+    linhas.push({ u: u, match: match, todos: todos, aberto: todos.find(r => !r.dtDevolucao) || null });
+  });
+  linhas.sort((a, b) =>
+    (b.aberto ? 1 : 0) - (a.aberto ? 1 : 0) ||
+    b.match.length - a.match.length ||
+    a.u.rotulo.localeCompare(b.u.rotulo, "pt"));
+  return linhas;
+}
+function pesquisarManutencoes(f){
+  return manutencoes.filter(m => {
+    const gi = indiceGrupoDoItem(m.itemId);
+    if(f.familia && String(gi) !== f.familia) return false;
+    if(f.ano && (m.data || "").slice(0, 4) !== f.ano) return false;
+    if(f.de && (m.data || "") < f.de) return false;
+    if(f.ate && (m.data || "") > f.ate) return false;
+    if(f.utilizador && normTxt(m.responsavel).indexOf(f.utilizador) < 0) return false;
+    if(f.tokens.length){
+      const res = RESULTADOS_MANUT[m.resultado] || RESULTADOS_MANUT.operacional;
+      const t = normTxt([m.nome, m.codigo === "sim" ? "" : m.codigo, m.responsavel, m.acao, m.observacoes, m.data, res.texto].join(" "));
+      if(!f.tokens.every(k => t.indexOf(k) >= 0)) return false;
+    }
+    return true;
+  }).sort((a, b) => (b.data || "").localeCompare(a.data || "") || String(b.id).localeCompare(String(a.id)));
+}
+
+function pillEstadoSaida(r){
+  if(r.dtDevolucao) return '<span class="status-pill in">Devolvido ' + escapeHtml(r.dtDevolucao) + '</span>';
+  if(estaAtrasado(r.dtSaida)) return '<span class="status-pill atrasado">⚠️ Em campo — +6 meses</span>';
+  return '<span class="status-pill out">Em campo</span>';
+}
+function localTxt(r){
+  return [r.mar ? "Mar" : null, r.terra ? "Terra" : null].filter(Boolean).join(" / ") || "—";
+}
+function notaLimite(n){
+  return n > LIMITE_LINHAS
+    ? '<p class="pq-nota">A mostrar os primeiros ' + LIMITE_LINHAS + ' de ' + n + ' resultados — refina a pesquisa para ver os restantes.</p>'
+    : '';
+}
+function htmlPesqEquip(linhas){
+  if(!linhas.length) return '<div class="empty-state">Nenhum equipamento corresponde à pesquisa.</div>';
+  const ultManut = mapaUltimaManutencao();
+  let h = '<div class="table-wrap"><table><thead><tr><th>Equipamento</th><th>Família</th><th>Estado atual</th><th>Saídas</th><th>Última saída</th><th>Últ. manutenção</th><th></th></tr></thead><tbody>';
+  linhas.slice(0, LIMITE_LINHAS).forEach(l => {
+    const u = l.u;
+    const ult = l.match[0] || null;
+    const estado = l.aberto
+      ? (estaAtrasado(l.aberto.dtSaida) ? '<span class="status-pill atrasado">Em campo</span>' : '<span class="status-pill out">Em campo</span>') +
+        '<div class="pq-detalhe">' + escapeHtml(l.aberto.utilizador) + ' · desde ' + escapeHtml(l.aberto.dtSaida) + ' · n.º ' + escapeHtml(l.aberto.numero) + '</div>'
+      : '<span class="status-pill in">Disponível</span>';
+    const manut = GRUPOS[u.grupoIdx].manutencao ? (ultManut[u.chave] || "nunca") : "—";
+    h += '<tr><td>' + escapeHtml(u.rotulo) + '</td>' +
+      '<td>' + escapeHtml(nomeGrupo(u.grupoIdx)) + '</td>' +
+      '<td>' + estado + '</td>' +
+      '<td class="n-cell">' + l.match.length + '</td>' +
+      '<td>' + (ult ? escapeHtml(ult.dtSaida) + '<div class="pq-detalhe" style="min-width:0">' + escapeHtml(ult.utilizador) + '</div>' : "—") + '</td>' +
+      '<td>' + escapeHtml(manut) + '</td>' +
+      '<td><div class="row-actions"><button data-ficha="' + escAttr(u.chave) + '">Ficha</button></div></td></tr>';
+  });
+  return h + '</tbody></table></div>' + notaLimite(linhas.length);
+}
+function htmlPesqSaidas(lista){
+  if(!lista.length) return '<div class="empty-state">Nenhuma saída corresponde à pesquisa.</div>';
+  let h = '<div class="table-wrap"><table><thead><tr><th>N.º</th><th>Saída</th><th>Utilizador</th><th>Local</th><th>Equipamento</th><th>Estado</th><th></th></tr></thead><tbody>';
+  lista.slice(0, LIMITE_LINHAS).forEach(r => {
+    h += '<tr><td class="n-cell">' + escapeHtml(r.numero) + '</td>' +
+      '<td>' + escapeHtml(r.dtSaida) + '</td>' +
+      '<td>' + escapeHtml(r.utilizador) + '</td>' +
+      '<td>' + localTxt(r) + '</td>' +
+      '<td class="equip-list-cell">' + escapeHtml(resumoEquipamento(r.equipamento)) + '</td>' +
+      '<td>' + pillEstadoSaida(r) + '</td>' +
+      '<td><div class="row-actions"><button data-editar="' + escAttr(r.id) + '">Editar</button><button data-talao="' + escAttr(r.id) + '">Talão</button></div></td></tr>';
+  });
+  return h + '</tbody></table></div>' + notaLimite(lista.length);
+}
+function pillResultado(res, curto){
+  const x = RESULTADOS_MANUT[res] || RESULTADOS_MANUT.operacional;
+  const texto = curto ? ({ operacional: "Operacional", reparacao: "A reparar", avariado: "Avariado" }[res] || x.texto) : x.texto;
+  return '<span class="status-pill ' + x.pill + '">' + texto + '</span>';
+}
+function htmlPesqManut(lista){
+  if(!lista.length) return '<div class="empty-state">Nenhuma manutenção corresponde à pesquisa.</div>';
+  let h = '<div class="table-wrap"><table><thead><tr><th>Data</th><th>Equipamento</th><th>Responsável</th><th>Ação realizada</th><th>Resultado</th><th>Observações</th></tr></thead><tbody>';
+  lista.slice(0, LIMITE_LINHAS).forEach(m => {
+    h += '<tr><td>' + escapeHtml(m.data) + '</td>' +
+      '<td>' + escapeHtml(rotuloUnidade(m.nome, m.codigo)) + '</td>' +
+      '<td>' + escapeHtml(m.responsavel) + '</td>' +
+      '<td>' + escapeHtml(m.acao) + '</td>' +
+      '<td>' + pillResultado(m.resultado) + '</td>' +
+      '<td>' + escapeHtml(m.observacoes) + '</td></tr>';
+  });
+  return h + '</tbody></table></div>' + notaLimite(lista.length);
+}
+function preencherDatalistUtilizadores(){
+  const nomes = new Set();
+  registos.forEach(r => { if(r.utilizador) nomes.add(r.utilizador.trim()); });
+  manutencoes.forEach(m => { if(m.responsavel) nomes.add(m.responsavel.trim()); });
+  const lista = [...nomes].sort((a, b) => a.localeCompare(b, "pt"));
+  const dl = document.getElementById("pqUtilizadores");
+  const chave = lista.join("|");
+  if(dl.dataset.nomes === chave) return;
+  dl.dataset.nomes = chave;
+  dl.innerHTML = lista.map(n => '<option value="' + escAttr(n) + '"></option>').join("");
+}
+function construirFiltrosPesquisa(){
+  let h = '<option value="">Todas as famílias</option>';
+  GRUPOS.forEach((g, gi) => { h += '<option value="' + gi + '">' + escapeHtml(nomeGrupo(gi)) + '</option>'; });
+  document.getElementById("pqFamilia").innerHTML = h;
+}
+function mudarVistaPesq(v){ pqVista = v; renderPesquisas(); }
+function limparPesquisas(){
+  ["pqTexto", "pqFamilia", "pqAno", "pqDe", "pqAte", "pqUtilizador", "pqLocal", "pqEstado"]
+    .forEach(id => { document.getElementById(id).value = ""; });
+  renderPesquisas();
+}
+function renderPesquisas(){
+  const cont = document.getElementById("pqResultados");
+  if(!cont || !registosProntos || !manutProntas) return;
+  preencherSelectAnos("pqAno", "Todos os anos");
+  preencherDatalistUtilizadores();
+  const f = lerFiltrosPesquisa();
+  const idx = indexarUso();
+  const equip = pesquisarEquipamentos(f, idx);
+  const saidas = registos.filter(r => passaFiltrosSaida(r, f, true)).sort((a, b) => b.numero - a.numero);
+  const manuts = pesquisarManutencoes(f);
+  document.getElementById("pqContEquip").textContent = equip.length;
+  document.getElementById("pqContSaidas").textContent = saidas.length;
+  document.getElementById("pqContManut").textContent = manuts.length;
+  document.getElementById("pqVerEquip").classList.toggle("on", pqVista === "equip");
+  document.getElementById("pqVerSaidas").classList.toggle("on", pqVista === "saidas");
+  document.getElementById("pqVerManut").classList.toggle("on", pqVista === "manut");
+  cont.innerHTML = pqVista === "equip" ? htmlPesqEquip(equip)
+    : (pqVista === "saidas" ? htmlPesqSaidas(saidas) : htmlPesqManut(manuts));
+}
+
+// ----- Ficha do equipamento -----
+function abrirFicha(chave){
+  const u = listarTodasUnidades().find(x => x.chave === chave);
+  if(!u) return;
+  const todos = indexarUso()[chave] || [];
+  const manuts = manutencoes.filter(m => (m.itemId + "|" + m.codigo) === chave);
+  const aberto = todos.find(r => !r.dtDevolucao) || null;
+  const comDev = todos.filter(r => r.dtDevolucao && r.dtSaida);
+  const media = comDev.length
+    ? comDev.reduce((s, r) => s + Math.max(0, diasEntre(r.dtSaida, r.dtDevolucao)), 0) / comDev.length : null;
+  let ultimoUso = null;
+  todos.forEach(r => { const d = r.dtDevolucao || r.dtSaida; if(d && (!ultimoUso || d > ultimoUso)) ultimoUso = d; });
+  const grupo = GRUPOS[u.grupoIdx];
+
+  let tiles = '<div class="viz-tile"><div class="v">' + todos.length + '</div><div class="l">Saídas registadas</div></div>' +
+    '<div class="viz-tile"><div class="v">' + (media === null ? "—" : (Math.round(media * 10) / 10)) + '</div><div class="l">Duração média (dias)</div></div>' +
+    '<div class="viz-tile"><div class="v" style="font-size:1.05rem;">' + (ultimoUso || "sem registo") + '</div><div class="l">Último uso</div></div>';
+  if(grupo.manutencao){
+    const ult = mapaUltimaManutencao()[chave] || null;
+    const est = estadoManutencao(todos.length ? { ultimoUso: ultimoUso, emCampo: !!aberto } : null, ult);
+    tiles += '<div class="viz-tile' + (est.tipo === "due" ? " alerta" : "") + '"><div class="v" style="font-size:1.05rem;">' + escapeHtml(est.texto) + '</div>' +
+      '<div class="l">Manutenção</div><div class="s">' + (ult ? "última " + escapeHtml(ult) : "nunca registada") + (est.proxima ? " · próxima " + escapeHtml(est.proxima) : "") + '</div></div>';
+  }
+
+  const linhas = [];
+  todos.forEach(r => linhas.push({ data: r.dtSaida || "", tipo: "saida", r: r }));
+  manuts.forEach(m => linhas.push({ data: m.data || "", tipo: "manut", m: m }));
+  linhas.sort((a, b) => b.data.localeCompare(a.data));
+  let hist = '';
+  if(!linhas.length){
+    hist = '<div class="viz-vazio">Sem saídas nem manutenções registadas para este equipamento.</div>';
+  } else {
+    hist = '<div class="table-wrap"><table><thead><tr><th>Tipo</th><th>Data</th><th>Detalhe</th><th>Estado / resultado</th></tr></thead><tbody>';
+    linhas.forEach(l => {
+      if(l.tipo === "saida"){
+        const r = l.r;
+        hist += '<tr><td><span class="status-pill neutro">Saída n.º ' + escapeHtml(r.numero) + '</span></td><td>' + escapeHtml(r.dtSaida) + '</td>' +
+          '<td>' + escapeHtml(r.utilizador) + ' · ' + localTxt(r) + (r.observacoes ? ' · ' + escapeHtml(r.observacoes) : '') + '</td>' +
+          '<td>' + pillEstadoSaida(r) + '</td></tr>';
+      } else {
+        const m = l.m;
+        hist += '<tr><td><span class="status-pill neutro">Manutenção</span></td><td>' + escapeHtml(m.data) + '</td>' +
+          '<td>' + escapeHtml(m.responsavel) + (m.acao ? ' — ' + escapeHtml(m.acao) : '') + (m.observacoes ? ' (' + escapeHtml(m.observacoes) + ')' : '') + '</td>' +
+          '<td>' + pillResultado(m.resultado) + '</td></tr>';
+      }
+    });
+    hist += '</tbody></table></div>';
+  }
+
+  const estadoAtual = aberto
+    ? '<span class="status-pill ' + (estaAtrasado(aberto.dtSaida) ? 'atrasado' : 'out') + '">Em campo</span> ' + escapeHtml(aberto.utilizador) + ' desde ' + escapeHtml(aberto.dtSaida)
+    : '<span class="status-pill in">Disponível</span>';
+  document.getElementById("fichaConteudo").innerHTML =
+    '<h2>' + escapeHtml(u.rotulo) + '</h2>' +
+    '<div class="ficha-sub"><span>' + escapeHtml(nomeGrupo(u.grupoIdx)) + '</span>' + estadoAtual + '</div>' +
+    '<div class="viz-tiles">' + tiles + '</div>' +
+    '<h3 class="ficha-hist">Histórico</h3>' + hist;
+  const btn = document.getElementById("btnFichaManut");
+  btn.style.display = grupo.manutencao ? "" : "none";
+  btn.onclick = function(){ fecharFicha(); abrirModalManutencao([chave]); };
+  document.getElementById("modalFicha").style.display = "flex";
+}
+function fecharFicha(){ document.getElementById("modalFicha").style.display = "none"; }
+
+function configurarEventosPesquisa(){
+  document.getElementById("pqResultados").addEventListener("click", e => {
+    const bF = e.target.closest("button[data-ficha]");
+    if(bF){ abrirFicha(bF.dataset.ficha); return; }
+    const bE = e.target.closest("button[data-editar]");
+    if(bE){ editarRegisto(Number(bE.dataset.editar)); return; }
+    const bT = e.target.closest("button[data-talao]");
+    if(bT){ imprimirTalao(Number(bT.dataset.talao)); }
+  });
+}
+
+// ----- Estatísticas -----
+function topoEscala(v){
+  if(v <= 2) return 2;
+  if(v <= 4) return 4;
+  if(v <= 6) return 6;
+  if(v <= 8) return 8;
+  if(v <= 10) return 10;
+  const p = Math.pow(10, Math.floor(Math.log10(v)));
+  return [1, 2, 5, 10].map(x => x * p).find(x => x >= v);
+}
+function topN(mapa, n){
+  return Object.keys(mapa)
+    .map(k => ({ label: mapa[k].label, valor: mapa[k].valor }))
+    .sort((a, b) => b.valor - a.valor || a.label.localeCompare(b.label, "pt"))
+    .slice(0, n);
+}
+
+function calcularEstatisticas(ano){
+  const regs = registos.filter(r => !ano || (r.dtSaida || "").slice(0, 4) === ano);
+  const manuts = manutencoes.filter(m => !ano || (m.data || "").slice(0, 4) === ano);
+  const abertos = registos.filter(r => !r.dtDevolucao);
+  const comDev = regs.filter(r => r.dtDevolucao && r.dtSaida);
+  const durMedia = comDev.length
+    ? comDev.reduce((s, r) => s + Math.max(0, diasEntre(r.dtSaida, r.dtDevolucao)), 0) / comDev.length : null;
+  const utilizadores = {};
+  regs.forEach(r => {
+    const k = normTxt((r.utilizador || "").trim());
+    if(!k) return;
+    if(!utilizadores[k]) utilizadores[k] = { label: r.utilizador.trim(), valor: 0 };
+    utilizadores[k].valor++;
+  });
+
+  // meses
+  const meses = [];
+  if(ano){
+    for(let m = 0; m < 12; m++){
+      meses.push({ chave: ano + "-" + pad2(m + 1), label: MESES_CURTOS[m], tip: MESES_CURTOS[m] + " " + ano, valor: 0 });
+    }
+  } else {
+    const hoje = new Date();
+    for(let i = 11; i >= 0; i--){
+      const x = new Date(hoje.getFullYear(), hoje.getMonth() - i, 1);
+      meses.push({ chave: x.getFullYear() + "-" + pad2(x.getMonth() + 1), label: MESES_CURTOS[x.getMonth()],
+        tip: MESES_CURTOS[x.getMonth()] + " " + x.getFullYear(), valor: 0 });
+    }
+  }
+  const mapaMes = {};
+  meses.forEach(l => { mapaMes[l.chave] = l; });
+  regs.forEach(r => { const l = mapaMes[(r.dtSaida || "").slice(0, 7)]; if(l) l.valor++; });
+
+  // anos
+  const porAno = {};
+  registos.forEach(r => { const a = (r.dtSaida || "").slice(0, 4); if(a) porAno[a] = (porAno[a] || 0) + 1; });
+  const anos = Object.keys(porAno).sort().map(a => ({ chave: a, label: a, tip: a, valor: porAno[a] }));
+
+  // local
+  const local = { mar: 0, terra: 0, ambos: 0, nenhum: 0 };
+  regs.forEach(r => {
+    if(r.mar && r.terra) local.ambos++;
+    else if(r.mar) local.mar++;
+    else if(r.terra) local.terra++;
+    else local.nenhum++;
+  });
+
+  // famílias e equipamentos
+  const familias = {};
+  const equipamentos = {};
+  regs.forEach(r => {
+    const gs = new Set();
+    Object.keys(r.equipamento || {}).forEach(itemId => gs.add(indiceGrupoDoItem(itemId)));
+    gs.forEach(gi => {
+      if(gi < 0) return;
+      if(!familias[gi]) familias[gi] = { label: nomeGrupo(gi), valor: 0 };
+      familias[gi].valor++;
+    });
+    unidadesDoRegisto(r).forEach(ch => {
+      if(!equipamentos[ch]) equipamentos[ch] = { label: rotuloDaChave(ch), valor: 0 };
+      equipamentos[ch].valor++;
+    });
+  });
+
+  // manutenções por resultado
+  const resultados = { operacional: 0, reparacao: 0, avariado: 0 };
+  manuts.forEach(m => { resultados[RESULTADOS_MANUT[m.resultado] ? m.resultado : "operacional"]++; });
+
+  // equipamentos sem uso há mais tempo
+  const idx = indexarUso();
+  const hojeIso = hojeISO();
+  const semUso = [];
+  let nuncaUsados = 0;
+  listarTodasUnidades().forEach(u => {
+    if(u.codigo === "*") return;
+    const usos = idx[u.chave] || [];
+    if(usos.some(r => !r.dtDevolucao)) return;
+    let ult = null;
+    usos.forEach(r => { const d = r.dtDevolucao || r.dtSaida; if(d && (!ult || d > ult)) ult = d; });
+    if(!ult) nuncaUsados++;
+    semUso.push({ u: u, ultimo: ult, dias: ult ? diasEntre(ult, hojeIso) : null });
+  });
+  semUso.sort((a, b) => {
+    if(a.ultimo && b.ultimo) return a.ultimo.localeCompare(b.ultimo);
+    if(a.ultimo) return -1;
+    if(b.ultimo) return 1;
+    return a.u.rotulo.localeCompare(b.u.rotulo, "pt");
+  });
+
+  // últimas manutenções com problemas
+  const ultimaPorUnidade = {};
+  manutencoes.forEach(m => {
+    const ch = m.itemId + "|" + m.codigo;
+    const a = ultimaPorUnidade[ch];
+    if(!a || (m.data || "") > (a.data || "") || ((m.data || "") === (a.data || "") && String(m.id) > String(a.id))) ultimaPorUnidade[ch] = m;
+  });
+  const problemas = Object.keys(ultimaPorUnidade).map(k => ultimaPorUnidade[k])
+    .filter(m => m.resultado === "reparacao" || m.resultado === "avariado")
+    .sort((a, b) => (b.data || "").localeCompare(a.data || ""));
+
+  return {
+    regs: regs, manuts: manuts, emCampo: abertos.length,
+    atrasados: abertos.filter(r => estaAtrasado(r.dtSaida)).length,
+    durMedia: durMedia, nDevolvidas: comDev.length,
+    nUtilizadores: Object.keys(utilizadores).length,
+    meses: meses, anos: anos, local: local,
+    familias: topN(familias, 20), equipamentos: topN(equipamentos, 10), utilizadores: topN(utilizadores, 10),
+    resultados: resultados, semUso: semUso, nuncaUsados: nuncaUsados, problemas: problemas
+  };
+}
+
+function tileViz(valor, rotulo, sub, alerta){
+  return '<div class="viz-tile' + (alerta ? ' alerta' : '') + '"><div class="v">' + escapeHtml(valor) + '</div><div class="l">' + escapeHtml(rotulo) + '</div>' +
+    (sub ? '<div class="s">' + escapeHtml(sub) + '</div>' : '') + '</div>';
+}
+function cartaoViz(titulo, sub, corpo, tabela){
+  return '<div class="viz-card"><h3>' + escapeHtml(titulo) + '</h3><div class="sub">' + escapeHtml(sub) + '</div>' + corpo + (tabela || '') + '</div>';
+}
+function tabelaViz(cabs, linhas){
+  return '<details class="viz-tabela"><summary>Ver como tabela</summary><div class="table-wrap"><table><thead><tr>' +
+    cabs.map(c => '<th>' + escapeHtml(c) + '</th>').join("") + '</tr></thead><tbody>' +
+    linhas.map(l => '<tr>' + l.map(c => '<td>' + escapeHtml(String(c)) + '</td>').join("") + '</tr>').join("") +
+    '</tbody></table></div></details>';
+}
+function colunasHtml(linhas){
+  const max = Math.max.apply(null, linhas.map(l => l.valor).concat([0]));
+  const topo = topoEscala(max);
+  const pico = max > 0 ? linhas.findIndex(l => l.valor === max) : -1;
+  let h = '<div class="col-wrap"><div class="col-grid"><div style="bottom:50%"><span>' + (topo / 2) + '</span></div><div style="bottom:100%"><span>' + topo + '</span></div></div><div class="col-chart">';
+  linhas.forEach((l, i) => {
+    const pct = l.valor / topo * 100;
+    const tip = l.tip + ": " + plural(l.valor, "saída", "saídas");
+    h += '<div class="col-slot" tabindex="0" data-tip="' + escAttr(tip) + '" aria-label="' + escAttr(tip) + '">' +
+      (i === pico ? '<span class="col-peak" style="bottom:calc(' + pct + '% + 4px)">' + l.valor + '</span>' : '') +
+      '<div class="col-bar" style="height:' + pct + '%"></div></div>';
+  });
+  return h + '</div><div class="col-labels">' + linhas.map(l => '<div>' + escapeHtml(l.label) + '</div>').join("") + '</div></div>';
+}
+function barrasHorizHtml(linhas, um, varios){
+  const max = Math.max.apply(null, linhas.map(l => l.valor).concat([1]));
+  return linhas.map(l => {
+    const tip = l.label + ": " + plural(l.valor, um, varios);
+    return '<div class="hb-row" tabindex="0" data-tip="' + escAttr(tip) + '" aria-label="' + escAttr(tip) + '">' +
+      '<div class="hb-label">' + escapeHtml(l.label) + '</div>' +
+      '<div class="hb-track"><div class="hb-bar" style="width:' + (l.valor / max * 80) + '%"></div><span class="hb-val">' + l.valor + '</span></div></div>';
+  }).join("");
+}
+function segmentadaHtml(partes, um, varios){
+  const total = partes.reduce((s, p) => s + p.valor, 0);
+  const ativas = partes.filter(p => p.valor > 0);
+  if(!total) return '';
+  let h = '<div class="seg" role="img" aria-label="' + escAttr(ativas.map(p => p.nome + ": " + p.valor).join("; ")) + '">';
+  ativas.forEach(p => {
+    const pct = p.valor / total * 100;
+    const tip = p.nome + ": " + plural(p.valor, um, varios) + " (" + Math.round(pct) + "%)";
+    h += '<div class="seg-part" tabindex="0" style="flex:' + p.valor + ' 1 0;background:' + p.cor + ';color:' + p.texto + '" data-tip="' + escAttr(tip) + '" aria-label="' + escAttr(tip) + '">' +
+      (pct >= 12 ? Math.round(pct) + '%' : '') + '</div>';
+  });
+  h += '</div><div class="legend">' + ativas.map(p =>
+    '<span><i style="background:' + p.cor + '"></i>' + (p.icone ? p.icone + ' ' : '') + escapeHtml(p.nome) + ' — ' + p.valor + '</span>').join("") + '</div>';
+  return h;
+}
+
+function renderEstatisticas(){
+  const cont = document.getElementById("stConteudo");
+  if(!cont || !registosProntos || !manutProntas) return;
+  preencherSelectAnos("stAno", "Todos os anos");
+  if(!registos.length && !manutencoes.length){
+    cont.innerHTML = '<div class="empty-state">Ainda não há dados para estatísticas. Regista a primeira saída para começar.</div>';
+    return;
+  }
+  const ano = document.getElementById("stAno").value;
+  const d = calcularEstatisticas(ano);
+  const periodo = ano ? "em " + ano : "em todos os anos";
+  let h = '<div class="viz-tiles">' +
+    tileViz(String(d.regs.length), "Saídas", periodo) +
+    tileViz(String(d.emCampo), "Em campo agora", "por devolver") +
+    tileViz(String(d.atrasados), "Em campo há +6 meses", d.atrasados ? "precisam de atenção" : "nenhuma em atraso", d.atrasados > 0) +
+    tileViz(d.durMedia === null ? "—" : String(Math.round(d.durMedia * 10) / 10), "Duração média (dias)", plural(d.nDevolvidas, "saída devolvida", "saídas devolvidas")) +
+    tileViz(String(d.nUtilizadores), "Utilizadores", periodo) +
+    tileViz(String(d.manuts.length), "Manutenções", periodo) +
+    '</div>';
+
+  // saídas ao longo do tempo
+  h += cartaoViz(ano ? "Saídas por mês — " + ano : "Saídas nos últimos 12 meses",
+    "Número de saídas registadas em cada mês",
+    colunasHtml(d.meses),
+    tabelaViz(["Mês", "Saídas"], d.meses.map(l => [l.tip, l.valor])));
+  if(!ano && d.anos.length >= 2){
+    h += cartaoViz("Saídas por ano", "Total de saídas de cada ano",
+      colunasHtml(d.anos),
+      tabelaViz(["Ano", "Saídas"], d.anos.map(l => [l.label, l.valor])));
+  }
+
+  // mar / terra e famílias
+  const L = d.local;
+  const partesLocal = [
+    { nome: "Mar", valor: L.mar, cor: "var(--viz-mar)", texto: "#ffffff" },
+    { nome: "Terra", valor: L.terra, cor: "var(--viz-terra)", texto: "#ffffff" },
+    { nome: "Mar e terra", valor: L.ambos, cor: "var(--viz-ambos)", texto: "#ffffff" },
+    { nome: "Sem indicação", valor: L.nenhum, cor: "var(--viz-neutro)", texto: "#0b0b0b" }
+  ];
+  const cardLocal = cartaoViz("Mar ou terra", "Local indicado em cada saída",
+    d.regs.length ? segmentadaHtml(partesLocal, "saída", "saídas") : '<div class="viz-vazio">Sem saídas neste período.</div>',
+    tabelaViz(["Local", "Saídas"], partesLocal.map(p => [p.nome, p.valor])));
+  const cardFam = cartaoViz("Saídas por família", "Saídas que incluem pelo menos um equipamento da família",
+    d.familias.length ? barrasHorizHtml(d.familias, "saída", "saídas") : '<div class="viz-vazio">Sem saídas neste período.</div>',
+    tabelaViz(["Família", "Saídas"], d.familias.map(l => [l.label, l.valor])));
+  h += '<div class="viz-grid">' + cardLocal + cardFam + '</div>';
+
+  // rankings
+  const cardEq = cartaoViz("Equipamentos mais usados", "Os 10 com mais saídas",
+    d.equipamentos.length ? barrasHorizHtml(d.equipamentos, "saída", "saídas") : '<div class="viz-vazio">Sem saídas neste período.</div>',
+    tabelaViz(["Equipamento", "Saídas"], d.equipamentos.map(l => [l.label, l.valor])));
+  const cardUt = cartaoViz("Utilizadores com mais saídas", "Os 10 que mais levantaram material",
+    d.utilizadores.length ? barrasHorizHtml(d.utilizadores, "saída", "saídas") : '<div class="viz-vazio">Sem saídas neste período.</div>',
+    tabelaViz(["Utilizador", "Saídas"], d.utilizadores.map(l => [l.label, l.valor])));
+  h += '<div class="viz-grid">' + cardEq + cardUt + '</div>';
+
+  // manutenções
+  const R = d.resultados;
+  const partesRes = [
+    { nome: "Operacional", valor: R.operacional, cor: "var(--viz-ok)", texto: "#ffffff", icone: "✓" },
+    { nome: "Necessita reparação", valor: R.reparacao, cor: "var(--viz-reparar)", texto: "#0b0b0b", icone: "⚠" },
+    { nome: "Avariado / fora de serviço", valor: R.avariado, cor: "var(--viz-avaria)", texto: "#ffffff", icone: "✕" }
+  ];
+  let corpoProb;
+  if(d.problemas.length){
+    corpoProb = '<div class="table-wrap"><table><thead><tr><th>Equipamento</th><th>Data</th><th>Resultado</th><th>Observações</th></tr></thead><tbody>' +
+      d.problemas.map(m => '<tr><td>' + escapeHtml(rotuloUnidade(m.nome, m.codigo)) + '</td><td>' + escapeHtml(m.data) + '</td><td>' + pillResultado(m.resultado, true) +
+        '</td><td>' + escapeHtml(m.observacoes || m.acao) + '</td></tr>').join("") +
+      '</tbody></table></div>';
+  } else {
+    corpoProb = '<div class="viz-vazio">Nenhum equipamento com problemas assinalados na última manutenção.</div>';
+  }
+  const cardRes = cartaoViz("Resultado das manutenções", "Manutenções registadas " + periodo,
+    d.manuts.length ? segmentadaHtml(partesRes, "manutenção", "manutenções") : '<div class="viz-vazio">Sem manutenções registadas neste período.</div>',
+    tabelaViz(["Resultado", "Manutenções"], partesRes.map(p => [p.nome, p.valor])));
+  const cardProb = cartaoViz("Com problemas na última manutenção", "Necessitam reparação ou estão avariados (independente do ano)", corpoProb);
+  h += '<div class="viz-grid">' + cardRes + cardProb + '</div>';
+
+  // sem uso
+  const top = d.semUso.slice(0, 10);
+  let corpoSemUso;
+  if(top.length){
+    corpoSemUso = '<div class="table-wrap"><table><thead><tr><th>Equipamento</th><th>Família</th><th>Último uso</th><th>Sem uso há</th></tr></thead><tbody>' +
+      top.map(x => '<tr><td>' + escapeHtml(x.u.rotulo) + '</td><td>' + escapeHtml(nomeGrupo(x.u.grupoIdx)) + '</td><td>' +
+        (x.ultimo ? escapeHtml(x.ultimo) : 'sem registo') + '</td><td>' +
+        (x.dias === null ? '—' : (x.dias >= 60 ? Math.floor(x.dias / 30.44) + ' meses' : plural(x.dias, 'dia', 'dias'))) + '</td></tr>').join("") +
+      '</tbody></table></div>';
+  } else {
+    corpoSemUso = '<div class="viz-vazio">Todos os equipamentos estão em campo.</div>';
+  }
+  h += cartaoViz("Equipamentos há mais tempo sem uso",
+    d.nuncaUsados + " de " + d.semUso.length + " equipamentos disponíveis ainda não têm qualquer saída registada (independente do ano)",
+    corpoSemUso);
+
+  cont.innerHTML = h;
+}
+
+function atualizarVistasAnaliticas(){
+  if(document.getElementById("secPesq").classList.contains("active")) renderPesquisas();
+  if(document.getElementById("secStats").classList.contains("active")) renderEstatisticas();
+}
+
+function configurarTooltipsViz(){
+  const tip = document.getElementById("vizTip");
+  function mostrar(el, x, y){
+    tip.textContent = el.getAttribute("data-tip") || "";
+    tip.style.display = "block";
+    const w = tip.offsetWidth, h = tip.offsetHeight;
+    let px = x + 12, py = y - h - 12;
+    if(px + w > window.innerWidth - 8) px = window.innerWidth - w - 8;
+    if(px < 8) px = 8;
+    if(py < 8) py = y + 16;
+    tip.style.left = px + "px";
+    tip.style.top = py + "px";
+  }
+  function esconder(){ tip.style.display = "none"; }
+  const raiz = document.getElementById("secStats");
+  raiz.addEventListener("mousemove", e => {
+    const el = e.target.closest("[data-tip]");
+    if(el) mostrar(el, e.clientX, e.clientY); else esconder();
+  });
+  raiz.addEventListener("mouseleave", esconder);
+  raiz.addEventListener("focusin", e => {
+    const el = e.target.closest("[data-tip]");
+    if(el){ const r = el.getBoundingClientRect(); mostrar(el, r.left + r.width / 2, r.top); }
+  });
+  raiz.addEventListener("focusout", esconder);
+  window.addEventListener("scroll", esconder, true);
+  document.addEventListener("keydown", e => {
+    if(e.key === "Escape"){ esconder(); fecharFicha(); fecharModalManutencao(); }
+  });
+}
+
 // ---------- Tabs ----------
 function switchTab(tab){
-  const nomes = { novo: "Novo", lista: "Lista", manut: "Manut" };
+  const nomes = { novo: "Novo", lista: "Lista", manut: "Manut", pesq: "Pesq", stats: "Stats" };
   Object.keys(nomes).forEach(t => {
     document.getElementById("sec" + nomes[t]).classList.toggle("active", t === tab);
     document.getElementById("tab" + nomes[t]).classList.toggle("active", t === tab);
   });
+  if(tab === "novo"){ window.dispatchEvent(new Event("resize")); }
   if(tab === "lista"){ renderLista(); construirFiltroAno(); }
   if(tab === "manut"){ renderManutencao(); }
+  if(tab === "pesq"){ renderPesquisas(); }
+  if(tab === "stats"){ renderEstatisticas(); }
 }
 
 // ---------- Início ----------
@@ -1989,7 +2603,10 @@ configurarCanvas(document.getElementById("sigLevantamento"));
 configurarCanvas(document.getElementById("sigDevolucao"));
 construirFiltrosManutencao();
 configurarEventosManutencao();
-if(firebaseAtivo) ACESSO.entrar(firebaseConfig,"equipamento").then(iniciarFirebase); else iniciarFirebase();
+construirFiltrosPesquisa();
+configurarEventosPesquisa();
+configurarTooltipsViz();
+iniciarFirebase();
 limparFormulario();
 </script>
 </body>
