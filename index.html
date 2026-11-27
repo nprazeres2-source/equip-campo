@@ -440,6 +440,21 @@
   .manut-intro{color:var(--text-dim);font-size:0.82rem;line-height:1.5;margin:0 0 12px;}
   .manut-resumo{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;}
   .manut-h{margin:28px 0 10px;font-size:0.95rem;}
+  @media (max-width:760px){
+    .tbl-cards thead{display:none;}
+    .tbl-cards, .tbl-cards tbody{display:block;width:100%;}
+    .tbl-cards tr{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;padding:10px 12px;margin-bottom:8px;background:var(--panel);border:1px solid var(--line);border-radius:8px;}
+    .tbl-cards td{display:block;padding:0;border:0;min-width:0;overflow-wrap:anywhere;}
+    .tbl-cards td[data-l]{grid-column:1 / -1;display:flex;justify-content:space-between;gap:12px;font-size:0.85rem;}
+    .tbl-cards td[data-l]::before{content:attr(data-l);color:var(--text-dim);flex:none;}
+    .tbl-cards td[data-l]:empty{display:none;}
+    .tbl-cards td.c-tit{font-weight:600;}
+    .tbl-cards td.c-sel{grid-column:1;grid-row:1;}
+    .tbl-cards td.c-tit{grid-column:2;grid-row:1;}
+    .tbl-cards td.c-act{grid-column:1 / -1;margin-top:4px;}
+    .tbl-cards td.c-act .row-actions{justify-content:flex-end;}
+    .tbl-cards tr > td.c-tit:first-child{grid-column:1 / -1;}
+  }
   .modal-overlay{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(10,18,14,0.78);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50;}
   .modal-box{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;width:100%;max-width:520px;max-height:90vh;overflow-y:auto;}
   .modal-box h2{margin:0 0 10px;font-size:1.05rem;}
@@ -602,7 +617,7 @@
       <button class="secondary" onclick="limparSelecaoManut()">Limpar seleção</button>
     </div>
     <div class="table-wrap">
-      <table>
+      <table class="tbl-cards">
         <thead>
           <tr>
             <th><input type="checkbox" id="manutSelTodos" onchange="alternarSelecionarTodosManut(this)" title="Selecionar todos os visíveis"></th>
@@ -623,7 +638,7 @@
 
     <h3 class="manut-h">Histórico de manutenções</h3>
     <div class="table-wrap">
-      <table>
+      <table class="tbl-cards">
         <thead>
           <tr>
             <th>Data</th>
@@ -2150,15 +2165,15 @@ function renderManutencao(){
     const codigoTxt = u.codigo === "sim" ? "—" : u.codigo;
     const pill = u.estado.tipo === "due" ? "atrasado" : (u.estado.tipo === "ok" ? "in" : "neutro");
     tr.innerHTML =
-      '<td><input type="checkbox" data-chave="' + u.chave + '"' + (manutSelecionadas.has(u.chave) ? " checked" : "") + '></td>' +
-      '<td>' + escapeHtml(u.nome) + '</td>' +
-      '<td class="n-cell">' + escapeHtml(codigoTxt) + '</td>' +
-      '<td>' + GRUPOS[u.grupoIdx].nome + '</td>' +
-      '<td>' + (u.ultimoUso || "sem registo") + '</td>' +
-      '<td>' + (u.ultimaManut || "—") + '</td>' +
-      '<td>' + (u.estado.proxima || "—") + '</td>' +
-      '<td><span class="status-pill ' + pill + '">' + escapeHtml(u.estado.texto) + '</span></td>' +
-      '<td><div class="row-actions"><button data-registar="' + u.chave + '">Registar</button></div></td>';
+      '<td class="c-sel"><input type="checkbox" data-chave="' + u.chave + '"' + (manutSelecionadas.has(u.chave) ? " checked" : "") + '></td>' +
+      '<td class="c-tit">' + escapeHtml(u.nome) + '</td>' +
+      '<td class="n-cell" data-l="Código">' + escapeHtml(codigoTxt) + '</td>' +
+      '<td data-l="Família">' + GRUPOS[u.grupoIdx].nome + '</td>' +
+      '<td data-l="Último uso">' + (u.ultimoUso || "sem registo") + '</td>' +
+      '<td data-l="Última manutenção">' + (u.ultimaManut || "—") + '</td>' +
+      '<td data-l="Próxima">' + (u.estado.proxima || "—") + '</td>' +
+      '<td data-l="Estado"><span class="status-pill ' + pill + '">' + escapeHtml(u.estado.texto) + '</span></td>' +
+      '<td class="c-act"><div class="row-actions"><button data-registar="' + u.chave + '">Registar</button></div></td>';
     tbody.appendChild(tr);
   });
   document.getElementById("manutVazio").style.display = lista.length === 0 ? "block" : "none";
@@ -2184,13 +2199,13 @@ function renderHistoricoManutencao(fam, txt){
     const res = RESULTADOS_MANUT[m.resultado] || RESULTADOS_MANUT.operacional;
     const tr = document.createElement("tr");
     tr.innerHTML =
-      '<td>' + escapeHtml(m.data) + '</td>' +
-      '<td>' + escapeHtml(m.nome) + (m.codigo === "sim" ? "" : ' <span class="n-cell">(' + escapeHtml(m.codigo) + ')</span>') + '</td>' +
-      '<td>' + escapeHtml(m.responsavel) + '</td>' +
-      '<td>' + escapeHtml(m.acao) + '</td>' +
-      '<td><span class="status-pill ' + res.pill + '">' + res.texto + '</span></td>' +
-      '<td>' + escapeHtml(m.observacoes) + '</td>' +
-      '<td><div class="row-actions"><button class="danger" data-apagar-manut="' + escapeHtml(String(m.id)) + '">Apagar</button></div></td>';
+      '<td data-l="Data">' + escapeHtml(m.data) + '</td>' +
+      '<td class="c-tit">' + escapeHtml(m.nome) + (m.codigo === "sim" ? "" : ' <span class="n-cell">(' + escapeHtml(m.codigo) + ')</span>') + '</td>' +
+      '<td data-l="Responsável">' + escapeHtml(m.responsavel) + '</td>' +
+      '<td data-l="Ação realizada">' + escapeHtml(m.acao) + '</td>' +
+      '<td data-l="Resultado"><span class="status-pill ' + res.pill + '">' + res.texto + '</span></td>' +
+      '<td data-l="Observações">' + escapeHtml(m.observacoes) + '</td>' +
+      '<td class="c-act"><div class="row-actions"><button class="danger" data-apagar-manut="' + escapeHtml(String(m.id)) + '">Apagar</button></div></td>';
     tbody.appendChild(tr);
   });
 }
